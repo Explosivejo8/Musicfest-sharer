@@ -65,9 +65,11 @@
                         <strong>£50.00</strong>
                     </div>
 
-                    <a href="#" class="ticket-button">
-                        Coming Soon
-                    </a>
+                    <button type="button"
+                            class="ticket-button"
+                            data-ticket="standard">
+                        Book Standard
+                    </button>
 
                 </div>
             </article>
@@ -95,9 +97,11 @@
                         <strong>£75.00</strong>
                     </div>
 
-                    <a href="#" class="ticket-button">
-                        Coming Soon
-                    </a>
+                    <button type="button"
+                            class="ticket-button"
+                            data-ticket="vip">
+                        Book VIP
+                    </button>
 
                 </div>
             </article>
@@ -122,83 +126,215 @@
 
                     <div class="ticket-price">
                         <span>PRICE</span>
-                        <strong>£40.00 pp</strong>
+                        <strong>£175.00</strong>
                     </div>
 
-                    <a href="#" class="ticket-button">
-                        Coming Soon
-                    </a>
+                    <button type="button"
+                            class="ticket-button"
+                            data-ticket="group">
+                        Book Group
+                    </button>
 
                 </div>
             </article>
 
         </section>
 
+        <!-- Dynamic ticket pricing -->
+        <section class="dynamic-pricing">
 
-<!-- Dynamic ticket pricing -->
+            <h2>CALCULATE YOUR TICKET PRICE</h2>
 
-<section class="dynamic-pricing">
+            <label for="ticketType">Choose your ticket:</label>
 
-    <h2>CALCULATE YOUR TICKET PRICE</h2>
+            <select id="ticketType">
+                <option value="standard">Standard - £50.00</option>
+                <option value="vip">VIP - £75.00</option>
+                <option value="group">Group (4 people) - £175.00</option>
+            </select>
 
-    <!-- Ticket type -->
-    <label for="ticketType">Choose your ticket:</label>
+            <label for="customerLocation">Where are you booking from?</label>
 
-    <select id="ticketType">
-        <option value="standard">Standard - £50.00</option>
-        <option value="vip">VIP - £75.00</option>
-        <option value="group">Group (4 people) - £175.00</option>
-    </select>
+            <select id="customerLocation">
+                <option value="uk">United Kingdom</option>
+                <option value="international">Outside the UK</option>
+            </select>
 
-    <!-- Customer location -->
-    <label for="customerLocation">Where are you booking from?</label>
+            <label for="ticketQuantity">Number of tickets:</label>
 
-    <select id="customerLocation">
-        <option value="uk">United Kingdom</option>
-        <option value="international">Outside the UK</option>
-    </select>
+            <div class="quantity-controls">
 
-    <!-- Ticket quantity -->
-    <label for="ticketQuantity">Number of tickets:</label>
+                <button type="button" id="decreaseQuantity"
+                        aria-label="Decrease ticket quantity">−</button>
 
-    <div class="quantity-controls">
+                <input type="number" id="ticketQuantity"
+                       value="1" min="1" max="10" readonly>
 
-        <button type="button" id="decreaseQuantity"
-                aria-label="Decrease ticket quantity">−</button>
+                <button type="button" id="increaseQuantity"
+                        aria-label="Increase ticket quantity">+</button>
 
-        <input type="number" id="ticketQuantity"
-               value="1" min="1" max="10" readonly>
+            </div>
 
-        <button type="button" id="increaseQuantity"
-                aria-label="Increase ticket quantity">+</button>
+            <!-- Price display -->
+            <div class="price-display">
 
-    </div>
+                <p id="priceBreakdown">
+                    Your price will appear here.
+                </p>
 
-    <!-- Price display -->
-    <div class="price-display">
+                <h3 id="finalPrice">£50.00</h3>
 
-        <p id="priceBreakdown">
-            Your price will appear here.
-        </p>
+            </div>
 
-        <h3 id="finalPrice">£50.00</h3>
+        </section>
 
-    </div>
+        <!-- Booking pop-up window -->
+        <dialog id="bookingDialog" class="booking-dialog">
 
-</section>
+            <div class="booking-content">
 
+                <button type="button"
+                        id="closeBooking"
+                        class="close-dialog"
+                        aria-label="Close booking form">
+                    &times;
+                </button>
+
+                <h2>COMPLETE YOUR BOOKING</h2>
+
+                <p class="booking-intro">
+                    Enter your details below to reserve your MusicFest tickets.
+                </p>
+
+                <!-- Booking form -->
+                <form id="bookingForm" novalidate>
+
+                    <div class="form-field">
+                        <label for="customerName">Full name *</label>
+                        <input type="text"
+                               id="customerName"
+                               name="customerName"
+                               autocomplete="name"
+                               required>
+
+                        <small class="error-message"
+                               id="nameError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="customerEmail">Email address *</label>
+                        <input type="email"
+                               id="customerEmail"
+                               name="customerEmail"
+                               autocomplete="email"
+                               required>
+
+                        <small class="error-message"
+                               id="emailError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="customerPhone">Phone number *</label>
+                        <input type="tel"
+                               id="customerPhone"
+                               name="customerPhone"
+                               autocomplete="tel"
+                               required>
+
+                        <small class="error-message"
+                               id="phoneError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bookingTicketType">Ticket type</label>
+                        <select id="bookingTicketType" name="bookingTicketType">
+                            <option value="standard">Standard</option>
+                            <option value="vip">VIP</option>
+                            <option value="group">Group</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="bookingQuantity">Number of tickets</label>
+                        <input type="number"
+                               id="bookingQuantity"
+                               name="bookingQuantity"
+                               min="1"
+                               max="10"
+                               value="1"
+                               required>
+                        <small class="error-message"
+                               id="quantityError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="specialRequirements">
+                            Special requirements (optional)
+                        </label>
+                        <textarea id="specialRequirements"
+                                  name="specialRequirements"
+                                  rows="3"
+                                  placeholder="Enter any additional requirements..."></textarea>
+                    </div>
+
+                    <div class="form-field terms-field">
+                        <label>
+                            <input type="checkbox"
+                                   id="termsAccepted"
+                                   name="termsAccepted"
+                                   required>
+                            I agree to the booking terms and conditions. *
+                        </label>
+
+                        <small class="error-message"
+                               id="termsError"></small>
+                    </div>
+
+                    <p class="required-note">* Required fields</p>
+
+                    <button type="submit" class="button booking-submit">
+                        Confirm Booking
+                    </button>
+
+                </form>
+
+                <!-- Booking confirmation -->
+                <div id="bookingConfirmation"
+                     class="booking-confirmation"
+                     hidden
+                     role="status"
+                     aria-live="polite">
+
+                    <h2>BOOKING CONFIRMED!</h2>
+
+                    <p id="confirmationMessage"></p>
+
+                    <button type="button"
+                            id="finishBooking"
+                            class="button">
+                        Close
+                    </button>
+
+                </div>
+
+            </div>
+
+        </dialog>
 
         <!-- Additional information -->
         <section class="ticket-notice">
+
             <h2>DON'T MISS OUT</h2>
+
             <p>
-                Ticket sales and further information will be announced soon.
-                Keep checking back for updates.
+                Choose your ticket and complete the booking form
+                to reserve your place at MusicFest 2026.
             </p>
 
             <a href="lineup.html" class="button">
                 Explore The Lineup
             </a>
+
         </section>
 
     </main>

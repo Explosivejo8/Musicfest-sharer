@@ -53,8 +53,7 @@ body {
 
 /* Shared elements */
 
-.button,
-.ticket-button {
+.button {
     display: inline-block;
     padding: 14px 28px;
     border-radius: 3px;
@@ -67,9 +66,7 @@ body {
 }
 
 .button:hover,
-.button:focus-visible,
-.ticket-button:hover,
-.ticket-button:focus-visible {
+.button:focus-visible {
     background-color: var(--text);
     color: #000000;
 }
@@ -396,11 +393,6 @@ footer {
     font-size: 1.5rem;
 }
 
-.ticket-button {
-    display: block;
-    padding: 13px;
-}
-
 .ticket-notice {
     margin-top: 3rem;
     padding: 3rem 1rem;
@@ -568,7 +560,8 @@ footer {
 /* Responsive */
 
 @media (max-width: 850px) {
-    .ticket-grid {
+    .ticket-grid,
+    .artist-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -647,7 +640,20 @@ footer {
     }
 }
 
-/* ARTIST LINEUP GRID */
+/* Artist lineup */
+
+.artists-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.artists-section > h2 {
+    color: var(--accent);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
 
 .artist-grid {
     width: 90%;
@@ -673,98 +679,237 @@ footer {
     display: block;
 }
 
-.artist-card h2 {
-    color: #fe6a28;
+.artist-card h3 {
+    color: var(--accent);
     margin: 18px 10px 8px;
     font-size: 1.4rem;
 }
 
 .artist-card p {
-    color: white;
+    color: var(--text);
     margin: 0 10px;
 }
 
-/* TABLET AND MOBILE */
-
-@media (max-width: 850px) {
-    .artist-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.ticket-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 3px;
+    margin-top: 15px;
+    background-color: var(--accent);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
+
+.ticket-button:hover {
+    background-color: #e95416;
+    color: #000000;
+}
+
+.ticket-button:focus-visible {
+    background-color: var(--text);
+    color: #000000;
+}
+
+
+/*
+   BOOKING POP-UP
+*/
+
+.booking-dialog {
+    width: 90%;
+    max-width: 520px;
+    max-height: 90vh;
+    padding: 0;
+    border: 1px solid var(--accent);
+    background-color: var(--background);
+    color: var(--text);
+    overflow-y: auto;
+}
+
+.booking-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.booking-content {
+    position: relative;
+    padding: 30px;
+}
+
+.booking-content h2 {
+    color: var(--accent);
+    text-align: center;
+    margin-top: 10px;
+}
+
+.booking-intro {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #dddddd;
+}
+
+.close-dialog {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.close-dialog:hover {
+    color: var(--accent);
+}
+
+
+/*
+   BOOKING FORM FIELDS
+*/
+
+.form-field {
+    margin-bottom: 18px;
+}
+
+.form-field > label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.form-field input:not([type="checkbox"]),
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #211829;
+    color: var(--text);
+    border: 1px solid #65536b;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input[type="checkbox"] {
+    accent-color: var(--accent);
+    margin-right: 8px;
+}
+
+.terms-field label {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-weight: normal;
+}
+
+.terms-field input {
+    margin-top: 3px;
+}
+
+.required-note {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/*
+   FORM VALIDATION ERRORS
+*/
+
+.error-message {
+    display: block;
+    min-height: 0;
+    margin-top: 5px;
+    color: #ff806b;
+    font-size: 0.85rem;
+}
+
+.input-error {
+    border: 2px solid #ff806b !important;
+}
+
+
+/*
+   SUBMIT BUTTON
+*/
+
+.booking-submit {
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+
+/*
+   BOOKING CONFIRMATION
+*/
+
+.booking-confirmation {
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.booking-confirmation h2 {
+    color: var(--accent);
+}
+
+.booking-confirmation p {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.booking-confirmation .button {
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Ensure hidden elements stay hidden */
+.booking-dialog [hidden] {
+    display: none !important;
+}
+
+
+/*
+   SMALL SCREEN POP-UP
+*/
 
 @media (max-width: 550px) {
     .artist-grid {
         grid-template-columns: 1fr;
         width: 85%;
-    }
-}
-
-/* ARTIST LINEUP SECTION */
-
-.artists-section {
-    width: 90%;
-    max-width: 1200px;
-    margin: 50px auto;
-}
-
-.artists-section > h2 {
-    color: #fe6a28;
-    text-align: center;
-    font-size: 2rem;
-    margin-bottom: 30px;
-}
-
-/* Three columns on larger screens */
-.artist-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-
-/* Individual artist boxes */
-.artist-card {
-    background-color: #1d1522;
-    border: 1px solid #49364f;
-    text-align: center;
-    padding-bottom: 20px;
-    overflow: hidden;
-}
-
-/* Artist images */
-.artist-card img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    display: block;
-}
-
-/* Artist names */
-.artist-card h3 {
-    color: #fe6a28;
-    margin: 18px 10px 8px;
-    font-size: 1.4rem;
-}
-
-/* Artist genres */
-.artist-card p {
-    color: white;
-    margin: 0 10px;
-}
-
-/* Tablet layout */
-@media (max-width: 850px) {
-    .artist-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Mobile layout */
-@media (max-width: 550px) {
-    .artist-grid {
-        grid-template-columns: 1fr;
     }
 
     .artists-section {
         width: 85%;
     }
+
+    .booking-content {
+        padding: 25px 18px;
+    }
+
+    .booking-dialog {
+        width: 95%;
+    }
+
 }

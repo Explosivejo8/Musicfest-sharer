@@ -1,3 +1,9 @@
 READ ME!!!
 
 all images are placeholders, and the website is only frontend
+The tickets use dynamic pricing and surcharges based on location, time of day and date.
+A certain percentage is added to the listed prices and the user is notified why that is and how much more it is.~
+
+I have included a price calculator in order to directly notify the user of how much they will be paying at that given time and location.
+
+I have also hosted the site on github at 
