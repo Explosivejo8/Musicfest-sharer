@@ -1,0 +1,770 @@
+:root {
+    --background: #110b15;
+    --surface: #1d1721;
+    --border: #39313e;
+    --accent: #fe6a28;
+    --accent-hover: #302237;
+    --text: #ffffff;
+    --muted: #cccccc;
+    --nav: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Navigation */
+
+.topnav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: var(--nav);
+}
+
+.topnav a {
+    padding: 16px 24px;
+    color: var(--accent);
+    font-size: 17px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.topnav a:hover,
+.topnav a:focus-visible,
+.topnav a.active {
+    background-color: var(--accent);
+    color: var(--text);
+}
+
+/* Shared elements */
+
+.button,
+.ticket-button {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 3px;
+    background-color: var(--accent);
+    color: #000000;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.button:hover,
+.button:focus-visible,
+.ticket-button:hover,
+.ticket-button:focus-visible {
+    background-color: var(--text);
+    color: #000000;
+}
+
+footer {
+    padding: 1.5rem;
+    background-color: var(--nav);
+    text-align: center;
+}
+
+/* Homepage */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 10%;
+}
+
+.hero-poster,
+.hero-content {
+    min-width: 0;
+}
+
+.hero-poster {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-poster img {
+    width: 100%;
+    max-width: 700px;
+    max-height: 65vh;
+    height: auto;
+    object-fit: contain;
+}
+
+.hero-content {
+    flex: 1;
+    color: var(--accent);
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-content p {
+    margin-bottom: 2rem;
+    color: var(--text);
+    font-size: 1.2rem;
+    line-height: 1.7;
+}
+
+.festival-info,
+.home-lineup,
+.festival-promotion {
+    background-color: var(--surface);
+}
+
+.festival-info {
+    padding: 3rem 10%;
+    text-align: center;
+}
+
+.festival-info h2,
+.home-lineup h2,
+.festival-promotion h2,
+.promotion-content h2 {
+    color: var(--accent);
+}
+
+.festival-info p {
+    max-width: 750px;
+    margin: 1rem auto;
+    line-height: 1.7;
+}
+
+.home-lineup {
+    padding: 3rem 5%;
+    text-align: center;
+}
+
+.artist-preview {
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 2rem auto;
+}
+
+.artist-preview article {
+    padding: 2rem 1rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+}
+
+.artist-preview p {
+    color: var(--accent);
+}
+
+.festival-promotion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem 10%;
+}
+
+.festival-promotion .promotion-image {
+    flex: 0 1 550px;
+    display: flex;
+    justify-content: flex-end;
+    order: 1;
+}
+
+.festival-promotion .promotion-image img {
+    width: 100%;
+    max-width: 550px;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+.festival-promotion .promotion-content {
+    max-width: 450px;
+    flex: 0 1 450px;
+    text-align: left;
+    order: 2;
+}
+
+.promotion-content p {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Lineup */
+
+.page-heading {
+    padding: 3rem 1rem 1rem;
+    text-align: center;
+}
+
+.page-heading h1 {
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.page-heading p,
+.lineup-copy p {
+    font-size: 1.1rem;
+}
+
+.lineup-layout {
+    max-width: 1200px;
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    margin: 0 auto;
+    padding: 2rem 5%;
+}
+
+.lineup-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.lineup-image img {
+    width: 100%;
+    max-width: 550px;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.lineup-copy {
+    max-width: 450px;
+    flex: 1;
+    text-align: center;
+}
+
+.lineup-copy h2 {
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.lineup-copy p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+/* Shop and schedule headings */
+
+.shop-heading {
+    padding: 4rem 1rem 3rem;
+    background-color: var(--surface);
+    text-align: center;
+}
+
+.shop-heading .eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.shop-heading h1 {
+    margin: 1rem 0;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+.shop-heading p {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.schedule-intro,
+.ticket-intro {
+    padding: 3rem 1rem 1rem;
+    text-align: center;
+}
+
+.schedule-intro h2,
+.ticket-intro h2 {
+    color: var(--accent);
+    font-size: 1.8rem;
+}
+
+/* Tickets */
+
+.ticket-grid {
+    max-width: 1150px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.ticket-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    transition: border-color 0.2s;
+}
+
+.ticket-card:hover {
+    border-color: var(--accent);
+}
+
+.ticket-image {
+    min-height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--accent);
+}
+
+.ticket-image span {
+    color: var(--background);
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.vip-image {
+    background-color: #f3e8dc;
+}
+
+.group-image {
+    background-color: #d65c2c;
+}
+
+.ticket-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+.card-category {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.ticket-details h3 {
+    margin: 0.8rem 0;
+    font-size: 1.5rem;
+}
+
+.ticket-details > p:not(.card-category) {
+    flex: 1;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.ticket-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.ticket-price span {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.ticket-price strong {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.ticket-button {
+    display: block;
+    padding: 13px;
+}
+
+.ticket-notice {
+    margin-top: 3rem;
+    padding: 3rem 1rem;
+    background-color: var(--surface);
+    text-align: center;
+}
+
+.ticket-notice h2 {
+    color: var(--accent);
+    font-size: 2rem;
+}
+
+.ticket-notice p {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Dynamic ticket pricing */
+
+.dynamic-pricing {
+    max-width: 600px;
+    margin: 3rem auto;
+    padding: 2rem;
+    border: 1px solid var(--accent);
+    background-color: var(--surface);
+}
+
+.dynamic-pricing h2 {
+    margin-bottom: 2rem;
+    color: var(--accent);
+    text-align: center;
+}
+
+.dynamic-pricing label {
+    display: block;
+    margin: 1rem 0 0.5rem;
+}
+
+.dynamic-pricing select,
+.dynamic-pricing input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--accent);
+    background-color: var(--background);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.price-display {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--background);
+    text-align: center;
+}
+
+#priceBreakdown {
+    line-height: 2;
+}
+
+#finalPrice {
+    color: var(--accent);
+    font-size: 2rem;
+}
+
+.quantity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.quantity-controls input {
+    width: 80px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.quantity-controls button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    background-color: var(--accent);
+    color: var(--background);
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.quantity-controls button:hover {
+    background-color: var(--text);
+}
+
+/* Schedule */
+
+.schedule-filter {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.day-button {
+    padding: 12px 30px;
+    border: 2px solid var(--accent);
+    background-color: transparent;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.day-button:hover,
+.day-button.active {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+.schedule-table-section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.schedule-table-section h2 {
+    margin-bottom: 25px;
+    color: var(--accent);
+    text-align: center;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #1d1522;
+}
+
+.schedule-table th {
+    padding: 18px;
+    background-color: var(--accent);
+    color: var(--background);
+    text-align: left;
+}
+
+.schedule-table td {
+    padding: 18px;
+    border-bottom: 1px solid #49364f;
+}
+
+.schedule-table tr:hover {
+    background-color: var(--accent-hover);
+}
+
+.schedule-notice {
+    padding: 2rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .ticket-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .topnav a {
+        padding: 14px 12px;
+        font-size: 15px;
+    }
+
+    .hero,
+    .festival-promotion,
+    .lineup-layout {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 5%;
+    }
+
+    .hero-poster img,
+    .lineup-image img {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .artist-preview {
+        grid-template-columns: 1fr;
+    }
+
+    .festival-promotion .promotion-image img {
+        width: 100%;
+    }
+
+    .festival-promotion .promotion-content {
+        text-align: center;
+    }
+
+    .festival-promotion .promotion-image {
+        justify-content: center;
+    }
+
+    .lineup-copy {
+        padding-bottom: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .shop-heading {
+        padding: 3rem 1rem;
+    }
+
+    .ticket-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1.5rem;
+    }
+
+    .ticket-image {
+        min-height: 150px;
+    }
+
+    .schedule-table-section {
+        width: 95%;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+
+    .day-button {
+        padding: 10px 20px;
+    }
+
+    .dynamic-pricing {
+        margin: 2rem 1rem;
+    }
+}
+
+/* ARTIST LINEUP GRID */
+
+.artist-grid {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.artist-card {
+    background-color: #1d1522;
+    border: 1px solid #49364f;
+    text-align: center;
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+
+.artist-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.artist-card h2 {
+    color: #fe6a28;
+    margin: 18px 10px 8px;
+    font-size: 1.4rem;
+}
+
+.artist-card p {
+    color: white;
+    margin: 0 10px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 850px) {
+    .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .artist-grid {
+        grid-template-columns: 1fr;
+        width: 85%;
+    }
+}
+
+/* ARTIST LINEUP SECTION */
+
+.artists-section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto;
+}
+
+.artists-section > h2 {
+    color: #fe6a28;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Three columns on larger screens */
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Individual artist boxes */
+.artist-card {
+    background-color: #1d1522;
+    border: 1px solid #49364f;
+    text-align: center;
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+
+/* Artist images */
+.artist-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+/* Artist names */
+.artist-card h3 {
+    color: #fe6a28;
+    margin: 18px 10px 8px;
+    font-size: 1.4rem;
+}
+
+/* Artist genres */
+.artist-card p {
+    color: white;
+    margin: 0 10px;
+}
+
+/* Tablet layout */
+@media (max-width: 850px) {
+    .artist-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 550px) {
+    .artist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .artists-section {
+        width: 85%;
+    }
+}

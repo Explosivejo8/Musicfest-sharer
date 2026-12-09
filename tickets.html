@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MusicFest 2026 - Tickets</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header>
+        <nav class="topnav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="lineup.html">Lineup</a>
+            <a href="schedule.html">Schedule</a>
+            <a class="active" href="tickets.html">Tickets</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page heading -->
+        <section class="shop-heading">
+            <p class="eyebrow">MUSICFEST 2026</p>
+            <h1>GET YOUR TICKETS</h1>
+            <p>Secure your place at the biggest electronic music event of the year.</p>
+        </section>
+
+        <!-- Ticket shop introduction -->
+        <section class="ticket-intro">
+            <h2>CHOOSE YOUR EXPERIENCE</h2>
+            <p>Find the perfect ticket for your festival experience.</p>
+        </section>
+
+        <!-- Ticket products -->
+        <section class="ticket-grid">
+
+            <!-- Standard ticket -->
+            <article class="ticket-card">
+
+                <div class="ticket-image standard-image">
+                    <span>MF / 01</span>
+                </div>
+
+                <div class="ticket-details">
+
+                    <p class="card-category">GENERAL ADMISSION</p>
+
+                    <h3>Standard Ticket</h3>
+
+                    <p>
+                        Get full access to MusicFest 2026
+                        and enjoy all the live performances.
+                    </p>
+
+                    <div class="ticket-price">
+                        <span>PRICE</span>
+                        <strong>£50.00</strong>
+                    </div>
+
+                    <a href="#" class="ticket-button">
+                        Coming Soon
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- VIP ticket -->
+            <article class="ticket-card">
+
+                <div class="ticket-image vip-image">
+                    <span>MF / 02</span>
+                </div>
+
+                <div class="ticket-details">
+
+                    <p class="card-category">PREMIUM EXPERIENCE</p>
+
+                    <h3>VIP Ticket</h3>
+
+                    <p>
+                        Enjoy an upgraded festival experience
+                        with exclusive VIP access.
+                    </p>
+
+                    <div class="ticket-price">
+                        <span>PRICE</span>
+                        <strong>£75.00</strong>
+                    </div>
+
+                    <a href="#" class="ticket-button">
+                        Coming Soon
+                    </a>
+
+                </div>
+            </article>
+
+            <!-- Group ticket -->
+            <article class="ticket-card">
+
+                <div class="ticket-image group-image">
+                    <span>MF / 03</span>
+                </div>
+
+                <div class="ticket-details">
+
+                    <p class="card-category">GROUP EXPERIENCE</p>
+
+                    <h3>Group Ticket</h3>
+
+                    <p>
+                        Bring your friends and experience
+                        the festival together.
+                    </p>
+
+                    <div class="ticket-price">
+                        <span>PRICE</span>
+                        <strong>£40.00 pp</strong>
+                    </div>
+
+                    <a href="#" class="ticket-button">
+                        Coming Soon
+                    </a>
+
+                </div>
+            </article>
+
+        </section>
+
+
+<!-- Dynamic ticket pricing -->
+
+<section class="dynamic-pricing">
+
+    <h2>CALCULATE YOUR TICKET PRICE</h2>
+
+    <!-- Ticket type -->
+    <label for="ticketType">Choose your ticket:</label>
+
+    <select id="ticketType">
+        <option value="standard">Standard - £50.00</option>
+        <option value="vip">VIP - £75.00</option>
+        <option value="group">Group (4 people) - £175.00</option>
+    </select>
+
+    <!-- Customer location -->
+    <label for="customerLocation">Where are you booking from?</label>
+
+    <select id="customerLocation">
+        <option value="uk">United Kingdom</option>
+        <option value="international">Outside the UK</option>
+    </select>
+
+    <!-- Ticket quantity -->
+    <label for="ticketQuantity">Number of tickets:</label>
+
+    <div class="quantity-controls">
+
+        <button type="button" id="decreaseQuantity"
+                aria-label="Decrease ticket quantity">−</button>
+
+        <input type="number" id="ticketQuantity"
+               value="1" min="1" max="10" readonly>
+
+        <button type="button" id="increaseQuantity"
+                aria-label="Increase ticket quantity">+</button>
+
+    </div>
+
+    <!-- Price display -->
+    <div class="price-display">
+
+        <p id="priceBreakdown">
+            Your price will appear here.
+        </p>
+
+        <h3 id="finalPrice">£50.00</h3>
+
+    </div>
+
+</section>
+
+
+        <!-- Additional information -->
+        <section class="ticket-notice">
+            <h2>DON'T MISS OUT</h2>
+            <p>
+                Ticket sales and further information will be announced soon.
+                Keep checking back for updates.
+            </p>
+
+            <a href="lineup.html" class="button">
+                Explore The Lineup
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MusicFest. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

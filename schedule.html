@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MusicFest 2026 - Schedule</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header>
+        <nav class="topnav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="lineup.html">Lineup</a>
+            <a class="active" href="schedule.html">Schedule</a>
+            <a href="tickets.html">Tickets</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page heading -->
+        <section class="shop-heading">
+            <p class="eyebrow">MUSICFEST 2026</p>
+            <h1>EVENT SCHEDULE</h1>
+            <p>Plan your night. Don't miss a moment.</p>
+        </section>
+
+        <!-- Schedule introduction -->
+        <section class="schedule-intro">
+            <h2>PERFORMANCE TIMES</h2>
+            <p>
+                Explore the performances taking place across
+                two days of electronic music.
+            </p>
+        </section>
+
+        <!-- Day filter buttons -->
+        <section class="schedule-filter">
+
+            <button type="button" class="day-button active"
+                data-day="day1">
+                DAY 1
+            </button>
+
+            <button type="button" class="day-button"
+                data-day="day2">
+                DAY 2
+            </button>
+
+        </section>
+
+        <!-- Schedule table -->
+        <section class="schedule-table-section">
+
+            <h2 id="schedule-title">DAY 1 - SATURDAY</h2>
+
+            <div class="table-container">
+
+                <table class="schedule-table">
+
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>ARTIST</th>
+                            <th>STAGE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- DAY 1 -->
+                        <tr data-day="day1">
+                            <td>14:00</td>
+                            <td>Faithless</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                        <tr data-day="day1">
+                            <td>16:00</td>
+                            <td>Fatboy Slim</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                        <tr data-day="day1">
+                            <td>19:00</td>
+                            <td>The Prodigy</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                        <!-- DAY 2 -->
+                        <tr data-day="day2">
+                            <td>14:00</td>
+                            <td>Underworld</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                        <tr data-day="day2">
+                            <td>16:30</td>
+                            <td>Basement Jaxx</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                        <tr data-day="day2">
+                            <td>19:00</td>
+                            <td>The Chemical Brothers</td>
+                            <td>Main Stage</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Schedule notice -->
+        <section class="schedule-notice">
+            <p>
+                Performance times are examples and are subject to change.
+                Final timings will be announced closer to the festival.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 MusicFest. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
